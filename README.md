@@ -24,9 +24,10 @@
 ### 🔒 Why Developers & NDA Teams Choose TraceZero
 
 * **100% Air-Gapped Runtime (`127.0.0.1:11434`):** Every inference call binds strictly to your local Ollama daemon (`0 KB` sent to external servers; works in Windows Airplane Mode and writes an auditable `.tracezero/audit.log` on every run).
+* **Zero Shell Access & Human-in-the-Loop Safety:** The LLM has **zero** terminal/bash execution tools (`no subprocess` or file-deletion access). Nothing touches your disk until you inspect the live red/green diff and click **Apply** (with automatic `.tracezero/backups/` rollback).
 * **Offline-Tolerant Cryptographic Licensing:** Once activated, license keys (`TZ-PRO-`, `TZ-TEAM-`, `TZ-PILOT-`) validate locally with a 30-day offline lease—zero continuous phone-home servers required during coding.
-* **`<2ms` AST Pre-Scanner + 3-Attempt Reflexion Loop:** Catches mutable defaults, loop mutations, and race conditions deterministically, then compiles and tests candidate fixes in an isolated subprocess (`compile()` + runtime check) before displaying `✅ Verified Clean`.
-* **Bring Your Own Local Ollama Model:** Tuned out of the box for `qwen2.5-coder:1.5b` (runs smoothly on 8 GB RAM laptops with no GPU), or switch `"model"` in `tracezero.json` to `qwen2.5-coder:7b` or `deepseek-coder-v2` in 2 seconds.
+* **`<2ms` AST Pre-Scanner + 3-Attempt Reflexion Loop:** Catches mutable defaults, loop mutations, and race conditions deterministically, then compiles and tests candidate fixes in an isolated `sys.settrace` sandbox (`compile()` + runtime check) before displaying `✅ Verified Clean`.
+* **Bring Your Own Local Ollama Model (`Qwen3` / `DeepSeek`):** Supports **`qwen3-coder`**, **`qwen3:8b`**, and **`deepseek-coder-v2`** out of the box via `tracezero.json` (or defaults to `qwen2.5-coder:1.5b` so it runs smoothly on 8 GB RAM laptops with no GPU).
 * **Free Forever Lite + Lifetime Solo Option:** Start with a **7-day unlimited Pro trial**, continue on **Free Forever Lite (`3` AI Reflexion fixes/day + unlimited `<2ms` AST scans forever)**, or unlock **Solo Pro Lifetime (`$29` one-time, all `v1.x` updates)** with zero recurring monthly fees.
 
 ---
